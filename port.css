@@ -1,0 +1,159 @@
+
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #F5F3EB;
+    color: #3A5A40;
+    font-family: Georgia, serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background-color: #3A5A40;
+    color: #F5F3EB;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+h1 {
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+/* Navigation */
+nav {
+    background-color: #A3B18A;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 10px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #1B4332;
+    margin: 8px 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #C2A83E;
+}
+
+/* Sections */
+section {
+    padding: 40px 80px;
+}
+
+h2 {
+    border-bottom: 2px solid #A3B18A;
+    padding-bottom: 5px;
+}
+
+/* Lists cleaner */
+ul {
+    padding-left: 20px;
+}
+
+/* Form Styling */
+form {
+    max-width: 500px;
+    margin: auto;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    border: 2px solid #A3B18A;
+    border-radius: 5px;
+    font-family: Georgia, serif;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #3A5A40;
+}
+
+button {
+    background-color: #3A5A40;
+    color: #F5F3EB;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+
+button:hover {
+    background-color: #588157;
+}
+
+.error {
+    color: red;
+    font-size: 14px;
+}
+
+.success {
+    color: green;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #3A5A40;
+    color: #F5F3EB;
+}
+
+
+/* Tablets */
+@media (max-width: 992px) {
+    section {
+        padding: 30px 40px;
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 600px) {
+
+    header {
+        padding: 30px 10px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav a {
+        margin: 5px 0;
+    }
+
+    section {
+        padding: 25px 20px;
+    }
+
+    form {
+        width: 100%;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+

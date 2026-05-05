@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Minha's To-Do List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            background-color: #F5F3EB;
+            font-family: Georgia, serif;
+            text-align: center;
+            padding: 40px;
+            color: #3A5A40;
+        }
+
+        h1 {
+            letter-spacing: 2px;
+        }
+
+        .container {
+            background-color: #E9EDC9;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 400px;
+            margin: auto;
+        }
+
+        input {
+            padding: 8px;
+            width: 70%;
+            border: 2px solid #A3B18A;
+            border-radius: 5px;
+            font-family: Georgia, serif;
+        }
+
+        button {
+            padding: 8px 12px;
+            background-color: #3A5A40;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #588157;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        li {
+            background-color: white;
+            margin: 8px 0;
+            padding: 8px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .delete {
+            background-color: #BC4749;
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My To-Do List </h1>
+
+    <div class="container">
+
+        <input type="text" id="taskInput" placeholder="Enter a task">
+        <button onclick="addTask()">Add</button>
+
+        <ul id="taskList"></ul>
+
+    </div>
+
+    <script>
+        function addTask() {
+
+            var input = document.getElementById("taskInput");
+            var task = input.value;
+
+            if (task == "") {
+                alert("Please enter a task.");
+                return;
+            }
+
+            var li = document.createElement("li");
+            li.innerHTML = task;
+
+            // Mark complete when clicked
+            li.onclick = function() {
+                li.classList.toggle("completed");
+            };
+
+            // Delete button
+            var delBtn = document.createElement("button");
+            delBtn.innerHTML = "X";
+            delBtn.className = "delete";
+
+            delBtn.onclick = function() {
+                li.remove();
+            };
+
+            li.appendChild(delBtn);
+
+            document.getElementById("taskList").appendChild(li);
+
+            input.value = "";
+        }
+    </script>
+
+</body>
+</html>

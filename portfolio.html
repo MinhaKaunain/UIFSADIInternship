@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Minha Kaunain | Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="port.css">
+    
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Minha Kaunain</h1>
+        <p>Final Year BCA Student | Front-End Developer | UI/UX Enthusiast</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home">Home</a> |
+        <a href="#about">About</a> |
+        <a href="#education">Education</a> |
+        <a href="#experience">Experience</a> |
+        <a href="#skills">Skills</a> |
+        <a href="#projects">Projects</a> |
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <hr>
+
+    <!-- Home Section -->
+    <section id="home">
+        <h2>Welcome</h2>
+        <p>Hello! I am <strong>Minha Kaunain</strong>, a passionate and academically driven BCA student with a strong interest in front-end development, UI/UX design, and graphic design.</p>
+    </section>
+
+    <hr>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About Me</h2>
+        <p>
+            I have consistently excelled in academics and secured 99% in my 12th Board Examinations.
+            I am currently maintaining a CGPA of 9.5 in my BCA program at Marudhar Kesari Jain College for Women.
+        </p>
+        <p>
+            My goal is to become an advanced Front-End Developer and skilled Graphic Designer.
+            I am currently focusing on mastering UI/UX principles and building practical web development projects.
+        </p>
+    </section>
+
+    <hr>
+
+    <!-- Education Section -->
+    <section id="education">
+        <h2>Education</h2>
+        <ul>
+            <li><strong>Bachelor of Computer Applications (BCA)</strong><br>
+                Marudhar Kesari Jain College for Women<br>
+                CGPA: 9.5 | Expected Graduation: 2027
+            </li>
+            <br>
+            <li><strong>Higher Secondary (12th Grade)</strong><br>
+                Secured 99% in Board Examinations
+            </li>
+        </ul>
+    </section>
+
+    <hr>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+        <h2>Certifications</h2>
+        <ul>
+            <li>NPTEL Certification in Database Management System (DBMS)</li>
+        </ul>
+    </section>
+
+    <hr>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2>Internship Experience</h2>
+        <ul>
+            <li><strong>Python Intern</strong> – Oasis InfoByte</li>
+            <li><strong>Intern</strong> – VyTCDC</li>
+        </ul>
+    </section>
+
+    <hr>
+
+    
+    <section id="skills">
+        <h2>Technical Skills</h2>
+        <ul>
+            <li>HTML</li>
+            <li>C Programming</li>
+            <li>Python</li>
+            <li>Database Management System (DBMS)</li>
+            <li>UI/UX Design Fundamentals</li>
+        </ul>
+
+        <h3>Soft Skills</h3>
+        <ul>
+            <li>Leadership</li>
+            <li>Academic Excellence</li>
+            <li>Communication Skills</li>
+            <li>Creativity</li>
+            <li>Emotional Intelligence</li>
+        </ul>
+    </section>
+
+    <hr>
+
+    
+    <section id="projects">
+        <h2>Projects</h2>
+        <ul>
+            <li>Voice Assistant (Python)</li>
+            <li>Random Password Generator</li>
+            <li>Weather Forecast Application</li>
+        </ul>
+    </section>
+
+    <hr>
+
+    
+    <section id="contact">
+        <h2>Let's Get in Touch</h2>
+        
+    <form id="contactForm">
+
+        <label>Full Name:</label><br>
+        <input type="text" id="name"><br>
+        <small id="nameError" style="color:red;"></small><br>
+
+        <label>Email:</label><br>
+        <input type="text" id="email"><br>
+        <small id="emailError" style="color:red;"></small><br>
+
+        <label>Phone Number:</label><br>
+        <input type="text" id="phone"><br>
+        <small id="phoneError" style="color:red;"></small><br>
+
+        <label>Message:</label><br>
+        <textarea id="message" rows="4"></textarea><br>
+        <small id="messageError" style="color:red;"></small><br><br>
+
+        <button type="submit">Send Message</button>
+
+        <p id="successMessage" style="color:green; font-weight:bold;"></p>
+    </form>
+</section>
+
+    <hr>
+
+    
+    <footer>
+        <p>© 2026 Minha Kaunain. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+        event.preventDefault(); 
+
+        // Get values
+        let name = document.getElementById("name").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let phone = document.getElementById("phone").value.trim();
+        let message = document.getElementById("message").value.trim();
+
+        // Error elements
+        let nameError = document.getElementById("nameError");
+        let emailError = document.getElementById("emailError");
+        let phoneError = document.getElementById("phoneError");
+        let messageError = document.getElementById("messageError");
+        let successMessage = document.getElementById("successMessage");
+
+        // Clear previous errors
+        nameError.textContent = "";
+        emailError.textContent = "";
+        phoneError.textContent = "";
+        messageError.textContent = "";
+        successMessage.textContent = "";
+
+        let isValid = true;
+
+        // Name validation
+        if (name === "") {
+            nameError.textContent = "Name is required.";
+            isValid = false;
+        }
+
+        // Email validation
+        let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        if (email === "") {
+            emailError.textContent = "Email is required.";
+            isValid = false;
+        } else if (!email.match(emailPattern)) {
+            emailError.textContent = "Enter a valid email address.";
+            isValid = false;
+        }
+
+        // Phone validation (10 digits)
+        let phonePattern = /^[0-9]{10}$/;
+        if (phone === "") {
+            phoneError.textContent = "Phone number is required.";
+            isValid = false;
+        } else if (!phone.match(phonePattern)) {
+            phoneError.textContent = "Enter a valid 10-digit phone number.";
+            isValid = false;
+        }
+
+        // Message validation
+        if (message === "") {
+            messageError.textContent = "Message cannot be empty.";
+            isValid = false;
+        }
+
+        // Success
+        if (isValid) {
+            successMessage.textContent = "Message sent successfully!";
+            document.getElementById("contactForm").reset();
+        }
+
+    });
+</script>
+
+</body>
+</html>
